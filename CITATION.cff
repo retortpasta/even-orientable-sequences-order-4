@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this unrefereed research note using the metadata below."
+title: "Exact Maximum Period of Even-Alphabet Order-4 Orientable Sequences"
+type: software
+authors:
+  - family-names: Saito
+    given-names: Yusuke
+date-released: 2026-12-09
+repository-code: "https://github.com/retortpasta/even-orientable-sequences-order-4"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Saito
+      given-names: Yusuke
+  title: "Exact Maximum Period of Even-Alphabet Order-4 Orientable Sequences"
+  year: 2026
+  month: 12
+  url: "https://github.com/retortpasta/even-orientable-sequences-order-4/blob/main/paper/main.pdf"

@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs}
+\usepackage[margin=25mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={Yusuke Saito},pdftitle={Exact Maximum Period of Even-Alphabet Order-4 Orientable Sequences}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{Exact Maximum Period of Even-Alphabet Order-4 Orientable Sequences}
+\author{Yusuke Saito}
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An orientable sequence of order $n$ over an alphabet $\Sigma$ of size $k$ is a cyclic sequence in which no $n$-tuple appears more than once either forwards or in reverse. For even $k \ge 4$ and $n = 4$, the exact maximum period $\max|\mathrm{OS}_k(4)|$ was left open by Mitchell and Wild (2026), with gaps $88$--$112$ ($k=4$), $552$--$612$ ($k=6$), and $1872$--$1984$ ($k=8$). Using a reversal-invariant vertex-class potential on $3$-tuples of type $aab$ and $baa$, we prove unconditionally that $\max|\mathrm{OS}_k(4)| \le (k^4 - 2k^2 - 3k)/2$ for all even $k \ge 4$, and construct matching optimal sequences of exact periods $106, 603, 1972, 4885$ for $k = 4, 6, 8, 10$.
+\end{abstract}
+
+\section{Introduction}
+Let $\Sigma = \{0,1,\dots,k-1\}$ with $k \ge 4$ even. There are $k^2$ palindromic $4$-tuples ($abba$) and $\frac{1}{2}(k^4 - k^2)$ unordered conjugate pairs $\{w, w^R\}$ of non-palindromic $4$-tuples. Any order-$4$ orientable sequence corresponds to an Eulerian tour of a balanced subdigraph $\vec{L} \subset B_k(4)$ choosing at most one $4$-tuple from each conjugate pair. Let $O = \frac{1}{2}(k^4 - k^2) - |E(\vec{L})|$ denote the number of omitted conjugate pairs.
+
+\section{Exact Upper Bound}
+Let $C^+ = \{aab : a \ne b\}$ and $C^- = \{baa : a \ne b\}$. For $w = x_1x_2x_3x_4$, write $\mathrm{start}(w)=x_1x_2x_3$, $\mathrm{end}(w)=x_2x_3x_4$, and define
+\[
+\phi(w) := \mathbf{1}_{[\mathrm{start}(w)\in C^+]} - \mathbf{1}_{[\mathrm{end}(w)\in C^+]} + \mathbf{1}_{[\mathrm{end}(w)\in C^-]} - \mathbf{1}_{[\mathrm{start}(w)\in C^-]}.
+\]
+
+\begin{lemma}
+$\phi(w^R) = \phi(w)$ for all $w \in \Sigma^4$. For any balanced subdigraph $\vec{L}$, $\sum_{w \in E(\vec{L})} \phi(w) = 0$. Moreover, summed over all $\frac{1}{2}(k^4-k^2)$ non-palindromic pairs $\{w,w^R\}$, $\sum \phi(\{w,w^R\}) = k(k-1)$.
+\end{lemma}
+
+\begin{theorem}
+For every even $k \ge 4$, $O \ge \frac{1}{2}(k^2 + 3k)$, and therefore
+\[
+\max |\mathrm{OS}_k(4)| \le \frac{k^4 - 2k^2 - 3k}{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+By the lemma, the omitted pairs satisfy $2o_{aabb} + (o_{aaba}+o_{aabc}) - o_{aaab} - 2o_{xaab} = k(k-1)$, where $o_{\text{type}}$ counts omitted pairs of each pattern type. Substituting $o_{aaba}+o_{aabc}$ into $O = o_{aabb} + (o_{aaba}+o_{aabc}) + o_{aaab} + o_{xaab} + o_{\text{other}}$ gives
+\[
+O = k(k-1) - o_{aabb} + 2o_{aaab} + 3o_{xaab} + o_{\text{other}}.
+\]
+Since at most $\frac{1}{2}k(k-1)$ pairs of type $\{aabb, bbaa\}$ exist, $o_{aabb} \le \frac{1}{2}k(k-1)$. Because each constant vertex $aaa$ ($a\in\Sigma$) has odd degree $k-1$ in the full quotient graph $G_k$ while $\vec{L}$ has even total degree at $aaa$, each $aaa$ loses at least one incident pair $\{aaab,baaa\}$, so $o_{aaab} \ge k$. Thus $O \ge k(k-1) - \frac{1}{2}k(k-1) + 2k = \frac{1}{2}(k^2 + 3k)$.
+\end{proof}
+
+\section{Optimal Construction}
+Omitting all $\frac{1}{2}k(k-1)$ pairs $\{aabb,bbaa\}$ together with $\{a_1a_1a_1b, ba_1a_1a_1\}$, $\{a_2a_2a_2b, ba_2a_2a_2\}$, $\{a_1a_1ba_2, a_2ba_1a_1\}$, and $\{a_2a_2ba_1, a_1ba_2a_2\}$ for $a_1=2j, a_2=2j+1, b=(2j+2)\bmod k$ ($0\le j < k/2$) leaves an even-degree connected quotient graph $G_k[\mathcal{K}_k]$. Lifting an Eulerian tour via \texttt{verify.mjs} gives explicit optimal cyclic orientable sequences of lengths $106, 603, 1972, 4885$ for $k=4,6,8,10$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{cccc}
+\toprule
+$k$ & Prior Bounds & Exact Maximum & Omitted Pairs \\
+\midrule
+4 & 88 -- (112) & 106 & 14 \\
+6 & 552 -- (612) & 603 & 27 \\
+8 & 1872 -- (1984) & 1972 & 44 \\
+10 & open & 4885 & 65 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{MW26a} C. J. Mitchell and P. R. Wild, \emph{Orientable sequences over non-binary alphabets}, Acta Informatica 63 (2026), arXiv:2507.02526.
+\bibitem{MW26b} C. J. Mitchell and P. R. Wild, \emph{Constructing orientable sequences}, arXiv:2603.18646v2 (2026).
+\end{thebibliography}
+
+\end{document}
